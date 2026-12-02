@@ -1,0 +1,824 @@
+<!DOCTYPE html><html lang="uz" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xaitboyeva Aziza — Shaxsiy Portfolio &amp; Rezyume</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#FAF7F2',
+            surface: '#F2ECE1',
+            card: '#FFFFFF',
+            cardHover: '#F5EFE6',
+            borderDark: '#E4DDD0',
+            emeraldAccent: '#235D4B',
+            emeraldBright: '#1A4739',
+            textMain: '#16201B',
+            textMuted: '#525E57'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            hand: ['Caveat', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-in { animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.19s; }
+    .d4 { animation-delay: 0.26s; }
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header {
+        position: static !important;
+      }
+      .proj-card,
+      article,
+      #about > div {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-textMain font-sans antialiased selection:bg-emeraldAccent selection:text-bg">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 3.1. Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-bg/95 border-b border-borderDark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-8 h-8 rounded-lg bg-emeraldAccent text-bg font-mono font-bold text-sm flex items-center justify-center">[A]</span>
+          <span class="font-mono font-semibold text-sm tracking-tight text-textMain">AZIZA.UZ</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-textMuted">
+          <a href="#about" data-i18n="nav_about" class="hover:text-emeraldAccent transition-colors">Men haqimda</a>
+          <a href="#skills" data-i18n="nav_skills" class="hover:text-emeraldAccent transition-colors">Ko'nikmalar</a>
+          <a href="#services" data-i18n="nav_services" class="hover:text-emeraldAccent transition-colors">Xizmatlar</a>
+          <a href="#tools" data-i18n="nav_tools" class="hover:text-emeraldAccent transition-colors">Vositalar</a>
+          <a href="#projects" data-i18n="nav_projects" class="hover:text-emeraldAccent transition-colors">Loyihalar</a>
+          <a href="#calculator" data-i18n="nav_calc" class="hover:text-emeraldAccent transition-colors">Kalkulyator</a>
+          <a href="#contact" data-i18n="nav_contact" class="hover:text-emeraldAccent transition-colors">Aloqa</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="cmd-open-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-card border border-borderDark text-xs font-mono text-textMuted hover:border-emeraldAccent hover:text-textMain transition-colors">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">search</span>
+            <span>Qidiruv</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-bg border border-borderDark text-[10px]">⌘K</kbd>
+          </button>
+
+          <div class="inline-flex items-center bg-card border border-borderDark rounded-lg p-0.5 font-mono text-[11px]" role="group" aria-label="Til">
+            <button type="button" data-lang-btn="uz" class="lang-btn px-2 py-1 rounded-md bg-emeraldAccent text-bg font-semibold">UZ</button>
+            <button type="button" data-lang-btn="ru" class="lang-btn px-2 py-1 rounded-md text-textMuted hover:text-textMain">RU</button>
+            <button type="button" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-md text-textMuted hover:text-textMain">EN</button>
+          </div>
+
+          <a href="#contact" data-i18n="btn_contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emeraldAccent text-bg text-xs font-bold hover:bg-emeraldBright transition-colors">
+            Bog'lanish
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-20">
+
+      <!-- 3.2. Hero Section -->
+      <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="anim-in d1 inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-card border border-borderDark font-mono text-xs text-emeraldAccent">
+            <span class="w-2 h-2 rounded-full bg-emeraldBright"></span>
+            <span data-i18n="hero_role">Sotuv Menejeri (Data Ta'lim Stansiyasi) · Arxitektor</span>
+          </div>
+
+          <h1 data-i18n="hero_h1" class="anim-in d2 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-textMain leading-tight text-balance">
+            Muloqot. Aniqlik. <span class="text-emeraldAccent">Natija.</span>
+          </h1>
+
+          <p data-i18n="hero_bio" class="anim-in d3 text-base sm:text-lg text-textMuted max-w-2xl leading-relaxed">
+            Men Xaitboyeva Aziza Qudrat qizi — hozirda Data Ta'lim Stansiyasida 5 oydan buyon Sotuv Menejeri sifatida faoliyat yuritaman. Shuningdek, Samarqand Davlat Arxitektura va Qurilish Universiteti bitiruvchisiman.
+          </p>
+
+          <div class="anim-in d4 flex flex-wrap items-center gap-3">
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emeraldAccent text-bg text-sm font-bold hover:bg-emeraldBright transition-colors">
+              <span data-i18n="btn_projects">Loyihalarim</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-card border border-borderDark text-textMain text-sm font-semibold hover:border-emeraldAccent transition-colors">
+              <span data-i18n="btn_contact_2">Bog'lanish</span>
+            </a>
+
+            <div class="flex items-center gap-2 ml-1">
+              <a href="https://t.me/Xaitboyeva_Aziza" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-10 h-10 rounded-xl bg-card border border-borderDark flex items-center justify-center text-textMuted hover:text-emeraldAccent hover:border-emeraldAccent transition-colors">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">send</span>
+              </a>
+              <a href="https://www.instagram.com/khayitboyeva1/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram: @khayitboyeva1" class="w-10 h-10 rounded-xl bg-card border border-borderDark flex items-center justify-center text-textMuted hover:text-emeraldAccent hover:border-emeraldAccent transition-colors">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">photo_camera</span>
+              </a>
+              <a href="mailto:azizaxaitboyeva61@gmail.com" aria-label="Email" class="w-10 h-10 rounded-xl bg-card border border-borderDark flex items-center justify-center text-textMuted hover:text-emeraldAccent hover:border-emeraldAccent transition-colors">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">mail</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 rounded-md bg-card border border-borderDark font-mono text-xs text-textMuted">AutoCAD 2D/3D</span>
+            <span class="px-3 py-1 rounded-md bg-card border border-borderDark font-mono text-xs text-textMuted">Savdo Maslahatlari</span>
+            <span class="px-3 py-1 rounded-md bg-card border border-borderDark font-mono text-xs text-textMuted">Mijozlar Xizmati</span>
+            <span class="px-3 py-1 rounded-md bg-card border border-borderDark font-mono text-xs text-textMuted">UZ · RU · TR</span>
+          </div>
+        </div>
+
+        <!-- Hero Right KPI + Portrait Card -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          
+
+          <div class="bg-card border border-borderDark rounded-2xl p-4">
+            <div class="font-mono text-2xl font-bold text-emeraldAccent tabular-nums">2022–2026</div>
+            <div class="text-xs text-textMuted mt-1">SamDAQU Arxitektura</div>
+          </div>
+          <div class="bg-card border border-borderDark rounded-2xl p-4">
+            <div class="font-mono text-2xl font-bold text-textMain tabular-nums">09.09.2004</div>
+            <div class="text-xs text-textMuted mt-1">Urganch, Xorazm</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Strip -->
+      <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-card border border-borderDark rounded-2xl p-5">
+          <div class="font-mono text-2xl font-bold text-emeraldAccent tabular-nums">2+ yil</div>
+          <div class="text-xs text-textMuted mt-1">Savdo va amaliyot tajribasi</div>
+        </div>
+        <div class="bg-card border border-borderDark rounded-2xl p-5">
+          <div class="font-mono text-2xl font-bold text-textMain tabular-nums">15+</div>
+          <div class="text-xs text-textMuted mt-1">AutoCAD chizma va loyihalar</div>
+        </div>
+        <div class="bg-card border border-borderDark rounded-2xl p-5">
+          <div class="font-mono text-2xl font-bold text-textMain tabular-nums">3 ta til</div>
+          <div class="text-xs text-textMuted mt-1">O'zbek, Rus va Turk tillari</div>
+        </div>
+        <div class="bg-card border border-borderDark rounded-2xl p-5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emeraldBright"></span>
+            <span id="live-visitors" class="font-mono text-2xl font-bold text-emeraldAccent tabular-nums">142</span>
+          </div>
+          <div class="text-xs text-textMuted mt-1">Jonli tashriflar hisoblagichi</div>
+        </div>
+      </section>
+
+      <!-- 3.3. 01 — Men haqimda -->
+      <section id="about" class="bg-card border border-borderDark rounded-2xl p-6 sm:p-10 flex flex-col gap-8">
+        <div class="bg-surface/75 border border-borderDark rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-6">
+          <div class="w-36 sm:w-40 aspect-[5/6] rounded-xl overflow-hidden border border-borderDark bg-card shadow-sm shrink-0">
+            <img src="assets/aziza-portrait.jpg" alt="Xaitboyeva Aziza portreti" class="w-full h-full object-cover object-top">
+          </div>
+
+          <div class="flex-1 flex flex-col justify-center gap-2.5 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-1.5 font-hand text-lg text-emeraldAccent">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
+              <span>Shaxsiy eslatma · Urganch, 09.09.2004</span>
+            </div>
+            <p class="font-hand text-2xl sm:text-3xl leading-snug text-textMain">
+              "Muloqotda samimiylik, chizmalarda esa aniqlik — har bir loyihamdagi asosiy tamoyilim."
+            </p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+              <span class="font-hand text-xl text-textMuted">
+                Sotuv Menejeri · SamDAQU Arxitektura (2022–2026)
+              </span>
+              <span class="font-hand text-2xl font-bold text-emeraldAccent -rotate-2 inline-block">
+                — Aziza Xaitboyeva
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <div>
+            <span class="font-mono text-xs text-emeraldAccent uppercase">01 / MEN HAQIMDA</span>
+            <h2 data-i18n="about_title" class="text-3xl font-bold text-textMain mt-1">Biografiya va Ta'lim</h2>
+          </div>
+
+          <p class="text-sm sm:text-base text-textMuted leading-relaxed">
+            Men Xaitboyeva Aziza Qudrat qizi, 2004-yil 9-sentabrda Xorazm viloyati Urganch shahrida tug'ilganman. 2022-yilda Urganch shahridagi 16-son umumta'lim maktabini tamomlab, Samarqand Davlat Arxitektura va Qurilish Universitetiga o'qishga kirdim va 2026-yilda bakalavr yo'nalishini muvaffaqiyatli yakunladim.
+          </p>
+
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-textMain">
+            <li class="flex items-center gap-2.5 bg-surface border border-borderDark rounded-xl px-4 py-3">
+              <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">check_circle</span>
+              <span>Data Ta'lim Stansiyasi — Sotuv Menejeri (5 oy · Hozir)</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-surface border border-borderDark rounded-xl px-4 py-3">
+              <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">check_circle</span>
+              <span>Parfumeriya do'konida sotuvchi-konsultant</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-surface border border-borderDark rounded-xl px-4 py-3">
+              <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">check_circle</span>
+              <span>Kelin ko'ylak salonida mijozlar maslahatchisi</span>
+            </li>
+            <li class="flex items-center gap-2.5 bg-surface border border-borderDark rounded-xl px-4 py-3">
+              <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">check_circle</span>
+              <span>AutoCAD chizmalar va qurilish amaliyoti</span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button id="cv-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emeraldAccent text-bg text-sm font-bold hover:bg-emeraldBright transition-colors">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
+              <span>CV (PDF)</span>
+            </button>
+            <span id="cv-msg" class="hidden font-mono text-xs text-emeraldAccent">Xaitboyeva_Aziza_CV.pdf tayyorlandi ✓</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.4. 02 — Ko'nikmalar -->
+      <section id="skills" class="flex flex-col gap-6">
+        <div>
+          <span class="font-mono text-xs text-emeraldAccent uppercase">02 / KO'NIKMALAR</span>
+          <h2 class="text-3xl font-bold text-textMain mt-1">Bilim va Asboblar</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <span class="px-4 py-2.5 rounded-xl bg-card border border-borderDark text-sm font-medium text-textMain flex items-center gap-2">
+            <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">groups</span> Jamoada ishlash
+          </span>
+          <span class="px-4 py-2.5 rounded-xl bg-card border border-borderDark text-sm font-medium text-textMain flex items-center gap-2">
+            <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">schedule</span> Vaqtni boshqarish
+          </span>
+          <span class="px-4 py-2.5 rounded-xl bg-card border border-borderDark text-sm font-medium text-textMain flex items-center gap-2">
+            <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">forum</span> Muloqot qobiliyati
+          </span>
+          <span class="px-4 py-2.5 rounded-xl bg-card border border-borderDark text-sm font-medium text-textMain flex items-center gap-2">
+            <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">lightbulb</span> Ijodiy fikrlash
+          </span>
+          <span class="px-4 py-2.5 rounded-xl bg-card border border-borderDark text-sm font-medium text-textMain flex items-center gap-2">
+            <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">architecture</span> AutoCAD Chizmachilik
+          </span>
+          <span class="px-4 py-2.5 rounded-xl bg-card border border-borderDark text-sm font-medium text-textMain flex items-center gap-2">
+            <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">storefront</span> Chakana Savdo &amp; Konsultatsiya
+          </span>
+          <span class="px-4 py-2.5 rounded-xl bg-card border border-borderDark text-sm font-medium text-textMain flex items-center gap-2">
+            <span class="material-symbols-outlined text-emeraldAccent text-base" aria-hidden="true">translate</span> O'zbek · Rus · Turk
+          </span>
+        </div>
+      </section>
+
+      <!-- 3.5. 03 — Xizmatlar (3x2 Grid + Modal) -->
+      <section id="services" class="flex flex-col gap-6">
+        <div>
+          <span class="font-mono text-xs text-emeraldAccent uppercase">03 / XIZMATLAR</span>
+          <h2 class="text-3xl font-bold text-textMain mt-1">Taklif etiladigan yo'nalishlar</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="bg-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-emeraldAccent transition-colors">
+            <div>
+              <span class="material-symbols-outlined text-emeraldAccent text-2xl mb-3" aria-hidden="true">storefront</span>
+              <h3 class="text-lg font-bold text-textMain">Savdo va Mijoz Konsultatsiyasi</h3>
+              <p class="text-sm text-textMuted mt-2">Do'kon va salonlarda mijozlarga mahsulot tanlashda professional yordam ko'rsatish.</p>
+            </div>
+            <button type="button" data-service-modal="Savdo va Mijoz Konsultatsiyasi|Mijoz ehtiyojini aniqlash, mahsulot afzalliklarini tushuntirish, xaridni rasmiylashtirish va doimiy mijozlar bazasini shakllantirish." class="self-start text-xs font-mono text-emeraldAccent hover:underline">Batafsil →</button>
+          </article>
+
+          <article class="bg-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-emeraldAccent transition-colors">
+            <div>
+              <span class="material-symbols-outlined text-emeraldAccent text-2xl mb-3" aria-hidden="true">architecture</span>
+              <h3 class="text-lg font-bold text-textMain">AutoCAD 2D Chizmalar</h3>
+              <p class="text-sm text-textMuted mt-2">Turar-joy va tijorat binolari uchun aniq me'moriy reja va chizmalar tayyorlash.</p>
+            </div>
+            <button type="button" data-service-modal="AutoCAD 2D Chizmalar|O'lchamlar asosida qavat rejalari, fasad chizmalari va texnik loyiha hujjatlarini AutoCAD muhitida aniq bajarish." class="self-start text-xs font-mono text-emeraldAccent hover:underline">Batafsil →</button>
+          </article>
+
+          <article class="bg-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-emeraldAccent transition-colors">
+            <div>
+              <span class="material-symbols-outlined text-emeraldAccent text-2xl mb-3" aria-hidden="true">checkroom</span>
+              <h3 class="text-lg font-bold text-textMain">Salon &amp; Libos Stilistikasi</h3>
+              <p class="text-sm text-textMuted mt-2">Kelin ko'ylak va kechki liboslar salonida mijoz didiga mos obraz tanlash.</p>
+            </div>
+            <button type="button" data-service-modal="Salon &amp; Libos Stilistikasi|Mijozlar bilan samimiy muloqot, liboslarni moslashtirish, buyurtma va ijarani tezkor rasmiylashtirish." class="self-start text-xs font-mono text-emeraldAccent hover:underline">Batafsil →</button>
+          </article>
+
+          <article class="bg-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-emeraldAccent transition-colors">
+            <div>
+              <span class="material-symbols-outlined text-emeraldAccent text-2xl mb-3" aria-hidden="true">spa</span>
+              <h3 class="text-lg font-bold text-textMain">Parfumeriya Ekspertizasi</h3>
+              <p class="text-sm text-textMuted mt-2">Atir va kosmetika mahsulotlarini mijoz xarakteriga moslab tavsiya qilish.</p>
+            </div>
+            <button type="button" data-service-modal="Parfumeriya Ekspertizasi|Notalar bo'yicha to'g'ri maslahat berish, sovg'a to'plamlarini yig'ish va sotuv hajmini oshirish." class="self-start text-xs font-mono text-emeraldAccent hover:underline">Batafsil →</button>
+          </article>
+
+          <article class="bg-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-emeraldAccent transition-colors">
+            <div>
+              <span class="material-symbols-outlined text-emeraldAccent text-2xl mb-3" aria-hidden="true">home_work</span>
+              <h3 class="text-lg font-bold text-textMain">Xona Rejalashtirish</h3>
+              <p class="text-sm text-textMuted mt-2">Kichik va o'rta xonalarni funksional zonalarga bo'lish bo'yicha g'oyalar.</p>
+            </div>
+            <button type="button" data-service-modal="Xona Rejalashtirish|Mebel joylashuvi, yorug'lik yo'nalishi va ergonomik qulaylikni hisobga olgan holda loyihalash." class="self-start text-xs font-mono text-emeraldAccent hover:underline">Batafsil →</button>
+          </article>
+
+          <article class="bg-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-emeraldAccent transition-colors">
+            <div>
+              <span class="material-symbols-outlined text-emeraldAccent text-2xl mb-3" aria-hidden="true">support_agent</span>
+              <h3 class="text-lg font-bold text-textMain">Mijozlar Bilan Ishlash</h3>
+              <p class="text-sm text-textMuted mt-2">3 tilda (O'zbek, Rus, Turk) mijozlar bilan iliq va ishonchli muloqot o'rnatish.</p>
+            </div>
+            <button type="button" data-service-modal="Mijozlar Bilan Ishlash|E'tirozlarni yumshoq hal qilish, telefon va yuzma-yuz muloqotda yuqori xizmat madaniyatini ta'minlash." class="self-start text-xs font-mono text-emeraldAccent hover:underline">Batafsil →</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3.6. 04 — Bepul vositalar -->
+      <section id="tools" class="flex flex-col gap-6">
+        <div>
+          <span class="font-mono text-xs text-emeraldAccent uppercase">04 / BEPUL VOSITALAR</span>
+          <h2 class="text-3xl font-bold text-textMain mt-1">Tezkor Mini-Ilovalar</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs text-emeraldAccent">TOOL 01</span>
+                <span class="font-mono text-[11px] text-textMuted">318 marta ishlatildi</span>
+              </div>
+              <h3 class="text-base font-bold text-textMain">Bo'lib to'lash hisoblagichi</h3>
+              <p class="text-xs text-textMuted mt-1">Xarid summasini 3, 6 yoki 12 oyga bo'lib ko'ring.</p>
+            </div>
+            <div class="flex gap-2">
+              <input id="tool-amount" type="number" value="1200000" class="w-full min-w-0 rounded-lg bg-surface border border-borderDark px-3 py-2 text-xs text-textMain focus:border-emeraldAccent focus:ring-0">
+              <button id="tool-calc-btn" type="button" class="px-3 py-2 rounded-lg bg-emeraldAccent text-bg text-xs font-bold shrink-0">6 oy</button>
+            </div>
+            <div id="tool-calc-out" class="font-mono text-xs text-emeraldAccent">Oyiga: 200 000 so'm</div>
+          </div>
+
+          <div class="bg-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs text-emeraldAccent">TOOL 02</span>
+                <span class="font-mono text-[11px] text-textMuted">204 marta ishlatildi</span>
+              </div>
+              <h3 class="text-base font-bold text-textMain">Xona maydoni (m²)</h3>
+              <p class="text-xs text-textMuted mt-1">AutoCAD loyihasi uchun xona yuzasini tezkor hisoblang.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="area-w" type="number" value="5" placeholder="Eni (m)" class="w-full min-w-0 rounded-lg bg-surface border border-borderDark px-3 py-2 text-xs text-textMain focus:border-emeraldAccent focus:ring-0">
+              <input id="area-h" type="number" value="4" placeholder="Bo'yi (m)" class="w-full min-w-0 rounded-lg bg-surface border border-borderDark px-3 py-2 text-xs text-textMain focus:border-emeraldAccent focus:ring-0">
+            </div>
+            <div id="area-out" class="font-mono text-xs text-emeraldAccent">Umumiy maydon: 20 m²</div>
+          </div>
+
+          <div class="bg-card border border-borderDark rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs text-emeraldAccent">TOOL 03</span>
+                <span class="font-mono text-[11px] text-textMuted">189 marta ishlatildi</span>
+              </div>
+              <h3 class="text-base font-bold text-textMain">Tezkor Chegirma</h3>
+              <p class="text-xs text-textMuted mt-1">Aksiya foizidan keyingi yakuniy narxni bilib oling.</p>
+            </div>
+            <div class="flex gap-2">
+              <input id="disc-price" type="number" value="500000" class="flex-1 min-w-0 rounded-lg bg-surface border border-borderDark px-3 py-2 text-xs text-textMain focus:border-emeraldAccent focus:ring-0">
+              <input id="disc-pct" type="number" value="15" class="w-16 shrink-0 rounded-lg bg-surface border border-borderDark px-2.5 py-2 text-xs text-textMain focus:border-emeraldAccent focus:ring-0">
+            </div>
+            <div id="disc-out" class="font-mono text-xs text-emeraldAccent">Chegirma bilan: 425 000 so'm</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.7. 05 — Loyihalar (Portfolio + Filter + Search + Grid/List) -->
+      <section id="projects" class="flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs text-emeraldAccent uppercase">05 / LOYIHALAR</span>
+            <h2 class="text-3xl font-bold text-textMain mt-1">Tajriba va Amaliy Keyslar</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="proj-search" type="search" placeholder="Loyiha qidirish..." class="rounded-lg bg-card border border-borderDark px-3 py-1.5 text-xs text-textMain placeholder:text-textMuted focus:border-emeraldAccent focus:ring-0">
+            <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg bg-emeraldAccent text-bg text-xs font-bold">Hammasi</button>
+            <button type="button" data-filter="savdo" class="filter-btn px-3 py-1.5 rounded-lg bg-card border border-borderDark text-xs text-textMuted hover:text-textMain">Savdo</button>
+            <button type="button" data-filter="autocad" class="filter-btn px-3 py-1.5 rounded-lg bg-card border border-borderDark text-xs text-textMuted hover:text-textMain">AutoCAD</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <article data-cat="savdo" class="proj-card bg-card border border-borderDark rounded-2xl overflow-hidden flex flex-col">
+            <div class="aspect-video bg-surface overflow-hidden">
+              <img src="assets/proj-data.jpg" alt="Data Ta'lim Stansiyasi" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <span class="font-mono text-[11px] text-emeraldAccent uppercase">Hozirgi ish · 5 oy</span>
+                <h3 class="text-lg font-bold text-textMain mt-1">Data Ta'lim Stansiyasi — Sotuv Menejeri</h3>
+                <p class="text-xs text-textMuted mt-1">O'quv markazi kurslari bo'yicha mijozlarga maslahat berish, lidlarni qayta ishlash va shartnomalar tuzish.</p>
+              </div>
+              <button type="button" data-service-modal="Data Ta'lim Stansiyasi — Sotuv Menejeri (5 oy · Hozir)|Hozirda 5 oydan buyon sotuv menejeri sifatida murojaatlar bilan ishlash, kurslar taqdimoti va sotuv rejasini bajarish." class="self-start text-xs font-mono text-emeraldAccent hover:underline">Tez ko'rish →</button>
+            </div>
+          </article>
+
+          <article data-cat="savdo" class="proj-card bg-card border border-borderDark rounded-2xl overflow-hidden flex flex-col">
+            <div class="aspect-video bg-surface overflow-hidden">
+              <img src="assets/proj-perfume.jpg" alt="Parfumeriya do'koni" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <span class="font-mono text-[11px] text-emeraldAccent uppercase">Savdo &amp; Konsultatsiya</span>
+                <h3 class="text-lg font-bold text-textMain mt-1">Parfumeriya do'koni</h3>
+                <p class="text-xs text-textMuted mt-1">Mijozlarga atir va kosmetika tanlashda maslahat berish hamda savdo ko'nikmalarini oshirish.</p>
+              </div>
+              <button type="button" data-service-modal="Parfumeriya do'koni — Sotuvchi-konsultant|Mijozlarga atir va kosmetika mahsulotlari bo'yicha maslahat berish, samarali muloqot va sotuvni oshirish." class="self-start text-xs font-mono text-emeraldAccent hover:underline">Tez ko'rish →</button>
+            </div>
+          </article>
+
+          <article data-cat="savdo" class="proj-card bg-card border border-borderDark rounded-2xl overflow-hidden flex flex-col">
+            <div class="aspect-video bg-surface overflow-hidden">
+              <img src="assets/proj-bridal.jpg" alt="Kelin ko'ylak saloni" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <span class="font-mono text-[11px] text-emeraldAccent uppercase">Salon Xizmati</span>
+                <h3 class="text-lg font-bold text-textMain mt-1">Kelin ko'ylak saloni</h3>
+                <p class="text-xs text-textMuted mt-1">Kelinlik va kechki liboslarni tanlashda yordam berish, buyurtmalarni rasmiylashtirish.</p>
+              </div>
+              <button type="button" data-service-modal="Kelin ko'ylak saloni — Sotuvchi-konsultant|Mijozlarga libos tanlashda ko'maklashish, buyurtmalarni rasmiylashtirish va salon jarayonlarini boshqarish." class="self-start text-xs font-mono text-emeraldAccent hover:underline">Tez ko'rish →</button>
+            </div>
+          </article>
+
+          <article data-cat="autocad" class="proj-card bg-card border border-borderDark rounded-2xl overflow-hidden flex flex-col">
+            <div class="aspect-video bg-surface overflow-hidden">
+              <img src="assets/proj-autocad.jpg" alt="AutoCAD va Qurilish Amaliyoti" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <span class="font-mono text-[11px] text-emeraldAccent uppercase">Arxitektura &amp; AutoCAD</span>
+                <h3 class="text-lg font-bold text-textMain mt-1">AutoCAD &amp; Qurilish Amaliyoti</h3>
+                <p class="text-xs text-textMuted mt-1">AutoCAD dasturida chizmalar tayyorlash, qurilish jarayonlari va mehnat xavfsizligi.</p>
+              </div>
+              <button type="button" data-service-modal="AutoCAD va Qurilish Amaliyoti|SamDAQU amaliyoti davomida me'moriy chizmalar tayyorlash va qurilish maydoni standartlarini o'rganish." class="self-start text-xs font-mono text-emeraldAccent hover:underline">Tez ko'rish →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3.8. 06 — Interaktiv Narx Kalkulyatori -->
+      <section id="calculator" class="bg-card border border-borderDark rounded-2xl p-6 sm:p-10 flex flex-col gap-8">
+        <div>
+          <span class="font-mono text-xs text-emeraldAccent uppercase">06 / KALKULYATOR</span>
+          <h2 class="text-3xl font-bold text-textMain mt-1">Interaktiv Buyurtma Kalkulyatori</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div>
+              <div class="text-xs font-mono text-textMuted uppercase mb-3">1. Xizmat turi</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface border border-borderDark cursor-pointer">
+                  <input type="radio" name="calc-type" value="600000" checked="" class="text-emeraldAccent bg-bg border-borderDark focus:ring-0">
+                  <span class="text-sm text-textMain">AutoCAD 2D Chizma</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface border border-borderDark cursor-pointer">
+                  <input type="radio" name="calc-type" value="900000" class="text-emeraldAccent bg-bg border-borderDark focus:ring-0">
+                  <span class="text-sm text-textMain">Xona Rejalashtirish</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface border border-borderDark cursor-pointer">
+                  <input type="radio" name="calc-type" value="500000" class="text-emeraldAccent bg-bg border-borderDark focus:ring-0">
+                  <span class="text-sm text-textMain">Savdo Konsultatsiyasi</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface border border-borderDark cursor-pointer">
+                  <input type="radio" name="calc-type" value="1200000" class="text-emeraldAccent bg-bg border-borderDark focus:ring-0">
+                  <span class="text-sm text-textMain">Kompleks Loyiha</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-textMuted uppercase mb-3">2. Murakkablik darajasi</div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-surface border border-borderDark cursor-pointer">
+                  <input type="radio" name="calc-level" value="1" checked="" class="text-emeraldAccent bg-bg border-borderDark focus:ring-0">
+                  <span class="text-sm text-textMain">Oddiy</span>
+                </label>
+                <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-surface border border-borderDark cursor-pointer">
+                  <input type="radio" name="calc-level" value="1.5" class="text-emeraldAccent bg-bg border-borderDark focus:ring-0">
+                  <span class="text-sm text-textMain">Standart</span>
+                </label>
+                <label class="flex items-center justify-center gap-2 p-3 rounded-xl bg-surface border border-borderDark cursor-pointer">
+                  <input type="radio" name="calc-level" value="2.2" class="text-emeraldAccent bg-bg border-borderDark focus:ring-0">
+                  <span class="text-sm text-textMain">Murakkab</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-textMuted uppercase mb-3">3. Qo'shimcha imkoniyatlar</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface border border-borderDark cursor-pointer">
+                  <input type="checkbox" value="250000" class="calc-extra rounded text-emeraldAccent bg-bg border-borderDark focus:ring-0">
+                  <span class="text-sm text-textMain">Tezkor bajarish (2–3 kun)</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface border border-borderDark cursor-pointer">
+                  <input type="checkbox" value="350000" class="calc-extra rounded text-emeraldAccent bg-bg border-borderDark focus:ring-0">
+                  <span class="text-sm text-textMain">Qo'shimcha tahrirlar</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculator Result & Form -->
+          <div class="lg:col-span-5 bg-surface border border-borderDark rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="border-b border-borderDark pb-4">
+              <div class="text-xs font-mono text-textMuted uppercase">Taxminiy narx oralig'i</div>
+              <div id="calc-price-out" class="text-3xl font-extrabold text-emeraldAccent font-mono mt-1 tabular-nums">0.6–0.8 mln so'm</div>
+              <div id="calc-days-out" class="text-xs text-textMuted mt-1">Taxminiy muddat: 3–6 kun</div>
+            </div>
+
+            <form id="lead-form" class="flex flex-col gap-3">
+              <input type="text" required="" placeholder="Ismingiz" class="w-full rounded-xl bg-card border border-borderDark px-4 py-2.5 text-sm text-textMain placeholder:text-textMuted focus:border-emeraldAccent focus:ring-0">
+              <input type="text" required="" placeholder="Telefon yoki Telegram (@username)" class="w-full rounded-xl bg-card border border-borderDark px-4 py-2.5 text-sm text-textMain placeholder:text-textMuted focus:border-emeraldAccent focus:ring-0">
+              <textarea rows="2" placeholder="Loyiha haqida qisqacha izoh..." class="w-full rounded-xl bg-card border border-borderDark px-4 py-2.5 text-sm text-textMain placeholder:text-textMuted focus:border-emeraldAccent focus:ring-0"></textarea>
+
+              <div class="flex gap-2 pt-1">
+                <button type="submit" class="flex-1 py-3 rounded-xl bg-emeraldAccent text-bg text-sm font-bold hover:bg-emeraldBright transition-colors">So'rov yuborish</button>
+                <button id="copy-link-btn" type="button" class="px-4 py-3 rounded-xl bg-card border border-borderDark text-xs font-mono text-textMain hover:border-emeraldAccent transition-colors">Havolani nusxalash</button>
+              </div>
+              <p id="lead-status" class="hidden text-xs font-mono text-emeraldAccent">So'rov qabul qilindi! Tez orada @Xaitboyeva_Aziza javob beradi.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.9. 07 — Aloqa -->
+      <section id="contact" class="flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs text-emeraldAccent uppercase">07 / ALOQA</span>
+            <h2 class="text-3xl font-bold text-textMain mt-1">Tezkor Bog'lanish</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="https://t.me/Xaitboyeva_Aziza" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emeraldAccent text-bg text-sm font-bold hover:bg-emeraldBright transition-colors">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">send</span>
+              <span>Telegram'da yozish</span>
+            </a>
+            <a href="https://www.instagram.com/khayitboyeva1/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-card border border-borderDark text-textMain text-sm font-semibold hover:border-emeraldAccent hover:text-emeraldAccent transition-colors">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">photo_camera</span>
+              <span>Instagram</span>
+            </a>
+            <a href="tel:+998934667959" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-card border border-borderDark text-textMain text-sm font-semibold hover:border-emeraldAccent transition-colors">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+              <span>Qo'ng'iroq qilish</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-card border border-borderDark rounded-2xl p-5">
+            <div class="font-mono text-xs text-emeraldAccent">TELEFON</div>
+            <div class="text-sm font-semibold text-textMain mt-1">+998 93 466 79 59</div>
+          </div>
+          <div class="bg-card border border-borderDark rounded-2xl p-5">
+            <div class="font-mono text-xs text-emeraldAccent">EMAIL</div>
+            <div class="text-sm font-semibold text-textMain mt-1 break-all">azizaxaitboyeva61@gmail.com</div>
+          </div>
+          <div class="bg-card border border-borderDark rounded-2xl p-5">
+            <div class="font-mono text-xs text-emeraldAccent">MANZIL</div>
+            <div class="text-sm font-semibold text-textMain mt-1">Urganch, Xorazm / Samarqand</div>
+          </div>
+          <div class="bg-card border border-borderDark rounded-2xl p-5">
+            <div class="font-mono text-xs text-emeraldAccent">IJTIMOIY TARMOQ</div>
+            <div class="text-sm font-semibold text-textMain mt-1 flex flex-wrap items-center gap-1.5">
+              <a href="https://t.me/Xaitboyeva_Aziza" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldAccent hover:underline transition-colors">@Xaitboyeva_Aziza</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.instagram.com/khayitboyeva1/" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldAccent hover:underline transition-colors">@khayitboyeva1</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-borderDark mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-textMuted">
+        <span>© 2026 Xaitboyeva Aziza Qudrat qizi</span>
+        <span>Ko'rishlar: 1,240 · Noyob: 842 · Onlayn: 4</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal for Service Details / Quick View -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-card border border-borderDark rounded-2xl max-w-md w-full p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-bold text-textMain"></h3>
+        <button id="modal-close" type="button" class="text-textMuted hover:text-textMain">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-body" class="text-sm text-textMuted leading-relaxed"></p>
+      <a href="#calculator" onclick="document.getElementById('info-modal').classList.add('hidden')" class="self-start px-4 py-2 rounded-xl bg-emeraldAccent text-bg text-xs font-bold">Narxni hisoblash</a>
+    </div>
+  </div>
+
+  <!-- Quick Search (⌘K) Modal -->
+  <div id="cmd-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-start justify-center pt-24 p-4">
+    <div class="bg-card border border-borderDark rounded-2xl max-w-md w-full p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-borderDark pb-2">
+        <span class="font-mono text-xs text-emeraldAccent">Tezkor o'tish (⌘K)</span>
+        <button id="cmd-close" type="button" class="text-xs text-textMuted hover:text-textMain">ESC</button>
+      </div>
+      <div class="flex flex-col gap-1 text-sm">
+        <a href="#about" class="cmd-link px-3 py-2 rounded-lg hover:bg-surface text-textMain">01 — Men haqimda</a>
+        <a href="#skills" class="cmd-link px-3 py-2 rounded-lg hover:bg-surface text-textMain">02 — Ko'nikmalar</a>
+        <a href="#services" class="cmd-link px-3 py-2 rounded-lg hover:bg-surface text-textMain">03 — Xizmatlar</a>
+        <a href="#tools" class="cmd-link px-3 py-2 rounded-lg hover:bg-surface text-textMain">04 — Bepul vositalar</a>
+        <a href="#projects" class="cmd-link px-3 py-2 rounded-lg hover:bg-surface text-textMain">05 — Loyihalar</a>
+        <a href="#calculator" class="cmd-link px-3 py-2 rounded-lg hover:bg-surface text-textMain">06 — Narx kalkulyatori</a>
+        <a href="#contact" class="cmd-link px-3 py-2 rounded-lg hover:bg-surface text-textMain">07 — Aloqa</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Modal logic
+    const infoModal = document.getElementById('info-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    document.querySelectorAll('[data-service-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [title, body] = btn.dataset.serviceModal.split('|');
+        modalTitle.textContent = title;
+        modalBody.textContent = body;
+        infoModal.classList.remove('hidden');
+      });
+    });
+    document.getElementById('modal-close').addEventListener('click', () => infoModal.classList.add('hidden'));
+
+    // Cmd+K Modal
+    const cmdModal = document.getElementById('cmd-modal');
+    document.getElementById('cmd-open-btn').addEventListener('click', () => cmdModal.classList.remove('hidden'));
+    document.getElementById('cmd-close').addEventListener('click', () => cmdModal.classList.add('hidden'));
+    document.querySelectorAll('.cmd-link').forEach((l) => l.addEventListener('click', () => cmdModal.classList.add('hidden')));
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        cmdModal.classList.toggle('hidden');
+      } else if (e.key === 'Escape') {
+        cmdModal.classList.add('hidden');
+        infoModal.classList.add('hidden');
+      }
+    });
+
+    // CV button
+    document.getElementById('cv-btn').addEventListener('click', () => {
+      document.getElementById('cv-msg').classList.remove('hidden');
+    });
+
+    // Free Tools
+    document.getElementById('tool-calc-btn').addEventListener('click', () => {
+      const amt = Number(document.getElementById('tool-amount').value || 0);
+      document.getElementById('tool-calc-out').textContent = 'Oyiga: ' + Math.round(amt / 6).toLocaleString('uz-UZ') + " so'm";
+    });
+    const updateArea = () => {
+      const w = Number(document.getElementById('area-w').value || 0);
+      const h = Number(document.getElementById('area-h').value || 0);
+      document.getElementById('area-out').textContent = 'Umumiy maydon: ' + (w * h).toFixed(1) + ' m²';
+    };
+    document.getElementById('area-w').addEventListener('input', updateArea);
+    document.getElementById('area-h').addEventListener('input', updateArea);
+
+    const updateDisc = () => {
+      const p = Number(document.getElementById('disc-price').value || 0);
+      const d = Number(document.getElementById('disc-pct').value || 0);
+      document.getElementById('disc-out').textContent = 'Chegirma bilan: ' + Math.round(p * (1 - d / 100)).toLocaleString('uz-UZ') + " so'm";
+    };
+    document.getElementById('disc-price').addEventListener('input', updateDisc);
+    document.getElementById('disc-pct').addEventListener('input', updateDisc);
+
+    // Project filter & search
+    let activeFilter = 'all';
+    const filterProjects = () => {
+      const q = document.getElementById('proj-search').value.toLowerCase();
+      document.querySelectorAll('.proj-card').forEach((card) => {
+        const matchCat = activeFilter === 'all' || card.dataset.cat === activeFilter;
+        const matchText = card.textContent.toLowerCase().includes(q);
+        card.classList.toggle('hidden', !(matchCat && matchText));
+      });
+    };
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'filter-btn px-3 py-1.5 rounded-lg bg-emeraldAccent text-bg text-xs font-bold'
+            : 'filter-btn px-3 py-1.5 rounded-lg bg-card border border-borderDark text-xs text-textMuted hover:text-textMain';
+        });
+        filterProjects();
+      });
+    });
+    document.getElementById('proj-search').addEventListener('input', filterProjects);
+
+    // Interactive Calculator
+    const updateCalc = () => {
+      const base = Number(document.querySelector('input[name="calc-type"]:checked').value);
+      const mult = Number(document.querySelector('input[name="calc-level"]:checked').value);
+      let extra = 0;
+      document.querySelectorAll('.calc-extra:checked').forEach((c) => { extra += Number(c.value); });
+      const low = ((base * mult + extra) / 1000000).toFixed(1);
+      const high = (((base * mult + extra) * 1.35) / 1000000).toFixed(1);
+      const days = Math.round(3 * mult + (extra > 0 ? 2 : 0));
+      document.getElementById('calc-price-out').textContent = `${low}–${high} mln so'm`;
+      document.getElementById('calc-days-out').textContent = `Taxminiy muddat: ${days}–${days + 3} kun`;
+    };
+    document.querySelectorAll('input[name="calc-type"], input[name="calc-level"], .calc-extra').forEach((el) => {
+      el.addEventListener('change', updateCalc);
+    });
+    updateCalc();
+
+    // Lead form & Copy link
+    document.getElementById('lead-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('lead-status').classList.remove('hidden');
+    });
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      document.getElementById('copy-link-btn').textContent = 'Nusxalandi ✓';
+      setTimeout(() => { document.getElementById('copy-link-btn').textContent = 'Havolani nusxalash'; }, 2000);
+    });
+
+    // Language Switcher (UZ / RU / EN)
+    const i18n = {
+      uz: {
+        nav_about: "Men haqimda", nav_skills: "Ko'nikmalar", nav_services: "Xizmatlar",
+        nav_tools: "Vositalar", nav_projects: "Loyihalar", nav_calc: "Kalkulyator", nav_contact: "Aloqa",
+        btn_contact: "Bog'lanish", btn_contact_2: "Bog'lanish", btn_projects: "Loyihalarim",
+        hero_role: "Sotuv Menejeri (Data Ta'lim Stansiyasi) · Arxitektor",
+        hero_h1: 'Muloqot. Aniqlik. <span class="text-emeraldAccent">Natija.</span>',
+        hero_bio: "Men Xaitboyeva Aziza Qudrat qizi — hozirda Data Ta'lim Stansiyasida 5 oydan buyon Sotuv Menejeri sifatida faoliyat yuritaman. Shuningdek, Samarqand Davlat Arxitektura va Qurilish Universiteti bitiruvchisiman.",
+        about_title: "Biografiya va Ta'lim"
+      },
+      ru: {
+        nav_about: "Обо мне", nav_skills: "Навыки", nav_services: "Услуги",
+        nav_tools: "Инструменты", nav_projects: "Проекты", nav_calc: "Калькулятор", nav_contact: "Контакты",
+        btn_contact: "Связаться", btn_contact_2: "Связаться", btn_projects: "Мои проекты",
+        hero_role: "Менеджер по продажам (Data Ta'lim Stansiyasi) · Архитектор",
+        hero_h1: 'Общение. Точность. <span class="text-emeraldAccent">Результат.</span>',
+        hero_bio: "Я Хаитбоева Азиза Кудрат кизи — уже 5 месяцев работаю менеджером по продажам в Data Ta'lim Stansiyasi, а также выпускница Самаркандского государственного архитектурно-строительного университета.",
+        about_title: "Биография и Образование"
+      },
+      en: {
+        nav_about: "About", nav_skills: "Skills", nav_services: "Services",
+        nav_tools: "Tools", nav_projects: "Projects", nav_calc: "Calculator", nav_contact: "Contact",
+        btn_contact: "Contact", btn_contact_2: "Contact", btn_projects: "My Projects",
+        hero_role: "Sales Manager (Data Ta'lim Stansiyasi) · Architect",
+        hero_h1: 'Communication. Precision. <span class="text-emeraldAccent">Results.</span>',
+        hero_bio: "I am Aziza Xaitboyeva — currently working as a Sales Manager at Data Ta'lim Stansiyasi for 5 months, and a graduate of Samarkand State Architecture and Construction University.",
+        about_title: "Biography & Education"
+      }
+    };
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.langBtn;
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'lang-btn px-2 py-1 rounded-md bg-emeraldAccent text-bg font-semibold'
+            : 'lang-btn px-2 py-1 rounded-md text-textMuted hover:text-textMain';
+        });
+        Object.entries(i18n[lang]).forEach(([k, v]) => {
+          const el = document.querySelector(`[data-i18n="${k}"]`);
+          if (el) el.innerHTML = v;
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
